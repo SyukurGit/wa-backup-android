@@ -1,0 +1,36 @@
+name: Ada masalah / Report a problem
+description: Backup gagal, HP tidak terbaca, atau app error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Jangan menempelkan isi chat, nomor HP, atau kunci 64 digit di sini. Halaman ini bisa dibaca semua orang.
+        Do not paste chats, phone numbers or your 64-digit key here. This page is public.
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Apa yang terjadi? / What happened?
+      description: Tulis juga tulisan yang muncul di layar. / Include the text shown on screen.
+    validations:
+      required: true
+  - type: input
+    id: hp
+    attributes:
+      label: Merek, tipe, dan versi Android HP / Phone model and Android version
+      placeholder: Samsung A55, Android 15
+    validations:
+      required: true
+  - type: input
+    id: versi
+    attributes:
+      label: Versi app / App version
+      description: Lihat di menu Setelan. / See the Setelan menu.
+      placeholder: 0.9.0
+    validations:
+      required: true
+  - type: textarea
+    id: laporan
+    attributes:
+      label: File laporan / Report file
+      description: Di app, menu Bantuan > Buat laporan. Baca dulu isinya, lalu seret filenya ke sini. / In the app, Bantuan > Buat laporan. Read it first, then drag the file here.

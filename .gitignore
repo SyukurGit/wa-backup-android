@@ -1,0 +1,19 @@
+# Hasil build
+/hasil/
+/rilis/
+*.exe
+*.dll
+*.zip
+
+# Data pribadi. Seharusnya tidak pernah ada di sini, tapi tetap dijaga.
+BACKUP/
+WA Backup Android/
+ARSIP/
+kunci*.txt
+catatan.txt
+riwayat.txt
+setelan.txt
+*.crypt*
+*.db
+log/
+laporan/

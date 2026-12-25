@@ -1,0 +1,47 @@
+name: HP yang sudah dicoba / Phone I tried
+description: Berhasil atau tidak di HP kamu. Sangat membantu. / Whether it worked on your phone. Very helpful.
+labels: [hp]
+body:
+  - type: input
+    id: hp
+    attributes:
+      label: Merek, tipe, dan versi Android / Phone model and Android version
+      placeholder: Samsung A55, Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: kunci
+    attributes:
+      label: Cadangan WhatsApp dikunci dengan / WhatsApp backup is locked with
+      options:
+        - Kunci 64 digit / 64-digit key
+        - Kata sandi / Password
+        - Passkey
+        - Tidak dikunci / Not locked
+        - Tidak tahu / Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: backup
+    attributes:
+      label: Backup
+      options:
+        - Berhasil / Worked
+        - Gagal / Failed
+    validations:
+      required: true
+  - type: dropdown
+    id: kembali
+    attributes:
+      label: Kembalikan ke HP sampai chat muncul / Restore until chats appeared
+      options:
+        - Tidak dicoba / Not tried
+        - Berhasil / Worked
+        - Gagal / Failed
+    validations:
+      required: true
+  - type: textarea
+    id: catatan
+    attributes:
+      label: Catatan / Notes
+      description: Jangan menempelkan isi chat, nomor HP, atau kunci. / No chats, phone numbers or keys, please.

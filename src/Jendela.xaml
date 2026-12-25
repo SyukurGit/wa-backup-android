@@ -1,0 +1,374 @@
+<!-- Dibaca saat app dibuka (XamlReader), bukan dikompilasi. Tanda {{...}} diganti warna terang/gelap oleh Rupa.cs. -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WA Backup Android" Width="960" Height="700" MinWidth="860" MinHeight="600"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="{{latar}}" Foreground="{{teks}}" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+  <Window.Resources>
+    <Style x:Key="Fokus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate><Rectangle Margin="-3" RadiusX="10" RadiusY="10" Stroke="{{aksen}}" StrokeThickness="2"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{{permukaan}}"/>
+      <Setter Property="Foreground" Value="{{teks}}"/>
+      <Setter Property="BorderBrush" Value="{{garis}}"/>
+      <Setter Property="Padding" Value="16,9"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Fokus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Badan" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                    Padding="{TemplateBinding Padding}" RenderTransformOrigin="0.5,0.5">
+              <Border.RenderTransform><ScaleTransform x:Name="Skala"/></Border.RenderTransform>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Badan" Property="Opacity" Value="0.88"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Badan" Property="Opacity" Value="0.45"/></Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard><Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Skala" Storyboard.TargetProperty="ScaleX" To="{{skala}}" Duration="0:0:0.12"><DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="Skala" Storyboard.TargetProperty="ScaleY" To="{{skala}}" Duration="0:0:0.12"><DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                  </Storyboard></BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard><Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Skala" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.16"><DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="Skala" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.16"><DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                  </Storyboard></BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Utama" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{{aksen}}"/>
+      <Setter Property="BorderBrush" Value="{{aksen}}"/>
+      <Setter Property="Foreground" Value="{{diAksen}}"/>
+      <Setter Property="Padding" Value="22,11"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+
+    <Style x:Key="Menu" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{{teks}}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="GroupName" Value="menu"/>
+      <Setter Property="Margin" Value="0,0,0,2"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Fokus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Badan" CornerRadius="8" Padding="12,9" Background="Transparent">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="Ikon" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Width="28" VerticalAlignment="Center" Foreground="{{redup}}"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Badan" Property="Background" Value="{{sorot}}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Badan" Property="Background" Value="{{permukaan}}"/>
+                <Setter TargetName="Ikon" Property="Foreground" Value="{{aksen}}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Badan" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Tombol kecil untuk tindakan di dalam baris atau kotak. -->
+    <Style x:Key="Kecil" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Padding" Value="11,5"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+
+    <!-- Kartu satu HP di Daftar backup dan di pemilihan sumber restore. -->
+    <Style x:Key="Kartu" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{{teks}}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Width" Value="201"/>
+      <Setter Property="Margin" Value="0,0,10,10"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Fokus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid>
+              <Border x:Name="Badan" CornerRadius="10" Background="{{permukaan}}" BorderBrush="{{garis}}" BorderThickness="1" Padding="15,13">
+                <ContentPresenter/>
+              </Border>
+              <Border x:Name="Terpilih" CornerRadius="10" BorderBrush="{{aksen}}" BorderThickness="2" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Badan" Property="Background" Value="{{sorot}}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Terpilih" Property="Opacity" Value="1"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{{teks}}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="10,0,0,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Fokus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <DockPanel Background="Transparent">
+              <Border x:Name="Bulat" DockPanel.Dock="Left" Width="18" Height="18" CornerRadius="9" BorderThickness="1.5" BorderBrush="{{redup}}" VerticalAlignment="Center">
+                <Ellipse x:Name="Titik" Width="9" Height="9" Fill="{{aksen}}" Opacity="0"/>
+              </Border>
+              <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bulat" Property="BorderBrush" Value="{{aksen}}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bulat" Property="BorderBrush" Value="{{aksen}}"/>
+                <Setter TargetName="Titik" Property="Opacity" Value="1"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{{teks}}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="10,0,0,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Fokus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <DockPanel Background="Transparent">
+              <Border x:Name="Kotak" DockPanel.Dock="Left" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5" BorderBrush="{{redup}}" VerticalAlignment="Center">
+                <TextBlock x:Name="Centang" Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Foreground="{{diAksen}}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0"/>
+              </Border>
+              <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Kotak" Property="BorderBrush" Value="{{aksen}}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Kotak" Property="Background" Value="{{aksen}}"/>
+                <Setter TargetName="Kotak" Property="BorderBrush" Value="{{aksen}}"/>
+                <Setter TargetName="Centang" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Kotak" Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Isian" TargetType="TextBox">
+      <Setter Property="Foreground" Value="{{teks}}"/>
+      <Setter Property="CaretBrush" Value="{{teks}}"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Badan" CornerRadius="8" Background="{{latar}}" BorderBrush="{{redup}}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ScrollViewer x:Name="PART_ContentHost" Focusable="False"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Badan" Property="BorderBrush" Value="{{aksen}}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="MinWidth" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False">
+                  <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template>
+                </RepeatButton>
+              </Track.DecreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Border Background="Transparent"><Border x:Name="Pegangan" Background="{{redup}}" Opacity="0.45" CornerRadius="3" Margin="3,2"/></Border>
+                      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pegangan" Property="Opacity" Value="0.8"/></Trigger></ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False">
+                  <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template>
+                </RepeatButton>
+              </Track.IncreaseRepeatButton>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <!-- Kolom isi: rata kiri, tidak melebar terus saat jendela dibesarkan. -->
+    <Style x:Key="Kolom" TargetType="ContentControl">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ContentControl">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition MaxWidth="720"/></Grid.ColumnDefinitions>
+              <ContentPresenter Margin="40,34,40,34"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Judul" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Penjelas" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{{redup}}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="21"/>
+      <Setter Property="Margin" Value="0,6,0,0"/>
+      <Setter Property="MaxWidth" Value="600"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="232"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+    <Border Background="{{samping}}" BorderBrush="{{garis}}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="16,22,16,16" LastChildFill="False">
+        <TextBlock DockPanel.Dock="Top" Text="WA Backup Android" FontSize="17" FontWeight="SemiBold" Margin="12,0,0,18"/>
+        <StackPanel DockPanel.Dock="Top">
+          <RadioButton x:Name="MenuBackup" Style="{StaticResource Menu}" Tag="&#xE896;" Content="Backup" IsChecked="True"/>
+          <RadioButton x:Name="MenuDaftar" Style="{StaticResource Menu}" Tag="&#xE8EA;" Content="Daftar backup"/>
+          <RadioButton x:Name="MenuCek" Style="{StaticResource Menu}" Tag="&#xE73E;" Content="Cek"/>
+          <RadioButton x:Name="MenuKembali" Style="{StaticResource Menu}" Tag="&#xE777;" Content="Kembalikan ke HP"/>
+          <RadioButton x:Name="MenuSetelan" Style="{StaticResource Menu}" Tag="&#xE713;" Content="Setelan"/>
+          <RadioButton x:Name="MenuBantuan" Style="{StaticResource Menu}" Tag="&#xE897;" Content="Bantuan"/>
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Background="{{permukaan}}" BorderBrush="{{garis}}" BorderThickness="1" CornerRadius="10" Padding="14,12">
+          <StackPanel>
+            <DockPanel>
+              <Ellipse x:Name="LampuHp" Width="9" Height="9" Fill="{{redup}}" VerticalAlignment="Center" Margin="0,1,9,0"/>
+              <TextBlock x:Name="NamaHp" Text="Mencari HP…" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+            <TextBlock x:Name="RincianHp" Foreground="{{redup}}" FontSize="12.5" TextWrapping="Wrap" Margin="0,5,0,0" LineHeight="18"/>
+          </StackPanel>
+        </Border>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1">
+      <ScrollViewer x:Name="HalBackup" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <ContentControl Style="{StaticResource Kolom}"><StackPanel>
+          <TextBlock x:Name="JudulBackup" Style="{StaticResource Judul}" AutomationProperties.LiveSetting="Polite"/>
+          <TextBlock x:Name="IsiBackup" Style="{StaticResource Penjelas}"/>
+          <StackPanel x:Name="PanelSiap" Margin="0,26,0,0" Visibility="Collapsed"/>
+          <StackPanel x:Name="PanelSambung" Margin="0,26,0,0" Visibility="Collapsed"/>
+          <StackPanel x:Name="PanelProses" Margin="0,26,0,0" Visibility="Collapsed">
+            <StackPanel x:Name="DaftarTahap"/>
+            <Border Height="6" CornerRadius="3" Background="{{garis}}" Margin="0,18,0,0">
+              <Rectangle x:Name="BatangBackup" Fill="{{aksen}}" RadiusX="3" RadiusY="3" RenderTransformOrigin="0,0.5"/>
+            </Border>
+            <TextBlock x:Name="KalimatBackup" Foreground="{{redup}}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+          <StackPanel x:Name="PanelIsi" Margin="0,26,0,0" Visibility="Collapsed"/>
+          <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+            <Button x:Name="TombolBackup" Style="{StaticResource Utama}" Content="Backup sekarang" Margin="0,0,10,0"/>
+            <Button x:Name="TombolBatal" Content="Batalkan" Margin="0,0,10,0" Visibility="Collapsed"/>
+            <Button x:Name="TombolLihat" Content="Lihat di Daftar backup" Visibility="Collapsed"/>
+          </StackPanel>
+          <CheckBox x:Name="Otomatis" Content="Mulai sendiri begitu HP tersambung" Margin="0,18,0,0" HorizontalAlignment="Left"/>
+        </StackPanel></ContentControl>
+      </ScrollViewer>
+
+      <ScrollViewer x:Name="HalDaftar" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed">
+        <ContentControl Style="{StaticResource Kolom}"><StackPanel>
+          <TextBlock Style="{StaticResource Judul}" Text="Daftar backup"/>
+          <TextBlock Style="{StaticResource Penjelas}" Text="Tiap HP punya backup sendiri, tidak pernah tercampur. Pilih satu untuk melihat isinya."/>
+          <WrapPanel x:Name="KartuBackup" Margin="0,22,-10,0"/>
+          <StackPanel x:Name="RincianBackup" Margin="0,14,0,0"/>
+        </StackPanel></ContentControl>
+      </ScrollViewer>
+
+      <ScrollViewer x:Name="HalCek" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed">
+        <ContentControl Style="{StaticResource Kolom}"><StackPanel>
+          <TextBlock Style="{StaticResource Judul}" Text="Cek dulu"/>
+          <TextBlock Style="{StaticResource Penjelas}" Text="Melihat kondisi HP dan backup di laptop. Tidak ada yang disalin atau diubah."/>
+          <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+            <Button x:Name="TombolCek" Style="{StaticResource Utama}" Content="Cek sekarang"/>
+            <TextBlock x:Name="KalimatCek" Foreground="{{redup}}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+          </StackPanel>
+          <StackPanel x:Name="DaftarCek" Margin="0,22,0,0"/>
+        </StackPanel></ContentControl>
+      </ScrollViewer>
+
+      <DockPanel x:Name="HalKembali" Visibility="Collapsed">
+        <Border DockPanel.Dock="Bottom" BorderBrush="{{garis}}" BorderThickness="0,1,0,0" Padding="40,16">
+          <DockPanel LastChildFill="False">
+            <Button x:Name="LangkahSebelum" DockPanel.Dock="Left" Content="Sebelumnya"/>
+            <Button x:Name="LangkahLanjut" DockPanel.Dock="Right" Style="{StaticResource Utama}" Content="Lanjut"/>
+            <TextBlock x:Name="LangkahAlasan" DockPanel.Dock="Right" Foreground="{{redup}}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+          </DockPanel>
+        </Border>
+        <ScrollViewer x:Name="GulirKembali" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <ContentControl Style="{StaticResource Kolom}"><StackPanel>
+            <TextBlock x:Name="LangkahKe" Foreground="{{aksen}}" FontWeight="SemiBold"/>
+            <TextBlock x:Name="LangkahJudul" Style="{StaticResource Judul}" Margin="0,4,0,0"/>
+            <StackPanel x:Name="LangkahIsi" Margin="0,4,0,0"/>
+          </StackPanel></ContentControl>
+        </ScrollViewer>
+      </DockPanel>
+
+      <ScrollViewer x:Name="HalSetelan" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed">
+        <ContentControl Style="{StaticResource Kolom}"><StackPanel>
+          <TextBlock Style="{StaticResource Judul}" Text="Setelan"/>
+          <StackPanel x:Name="PanelSetelan"/>
+        </StackPanel></ContentControl>
+      </ScrollViewer>
+
+      <ScrollViewer x:Name="HalBantuan" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed">
+        <ContentControl Style="{StaticResource Kolom}"><StackPanel>
+          <TextBlock Style="{StaticResource Judul}" Text="Bantuan"/>
+          <TextBlock Style="{StaticResource Penjelas}" Text="Ada masalah? Buat laporan, baca dulu isinya, lalu lampirkan di halaman masalah. Isi chat, nomor, nama file, dan kunci tidak ikut."/>
+          <WrapPanel Margin="0,20,0,0">
+            <Button x:Name="TombolLaporan" Style="{StaticResource Utama}" Content="Buat laporan" Margin="0,0,10,10"/>
+            <Button x:Name="TombolLapor" Content="Buka halaman masalah" Margin="0,0,10,10"/>
+            <Button x:Name="TombolPanduan" Content="Baca panduan" Margin="0,0,10,10"/>
+          </WrapPanel>
+          <TextBlock x:Name="KalimatLaporan" Foreground="{{redup}}" TextWrapping="Wrap"/>
+          <TextBlock Text="HP tidak kebaca" FontSize="17" FontWeight="SemiBold" Margin="0,24,0,0"/>
+          <StackPanel x:Name="BantuanSambung" Margin="0,10,0,0"/>
+          <TextBlock Text="Catatan proses" FontSize="17" FontWeight="SemiBold" Margin="0,26,0,10"/>
+          <Border Background="{{permukaan}}" BorderBrush="{{garis}}" BorderThickness="1" CornerRadius="10" Padding="4">
+            <TextBox x:Name="KotakLog" Height="190" IsReadOnly="True" Background="Transparent" Foreground="{{teks}}" BorderThickness="0" Padding="8" TextWrapping="Wrap"
+                     FontFamily="Cascadia Mono, Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Catatan proses"/>
+          </Border>
+        </StackPanel></ContentControl>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
