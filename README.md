@@ -1,5 +1,9 @@
 # WA Backup Android
 
+[![Build](https://github.com/SyukurGit/wa-backup-android/actions/workflows/build.yml/badge.svg)](https://github.com/SyukurGit/wa-backup-android/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/SyukurGit/wa-backup-android)](https://github.com/SyukurGit/wa-backup-android/releases/latest)
+[![Licence: GPL-3.0](https://img.shields.io/github/license/SyukurGit/wa-backup-android)](LICENSE)
+
 Free, open-source Windows app that backs up WhatsApp from an Android phone to your PC over a USB cable. No Google Drive, no root, no server, no account.
 
 [Baca dalam Bahasa Indonesia](README.id.md)
@@ -19,14 +23,16 @@ Free, open-source Windows app that backs up WhatsApp from an Android phone to yo
 
 ## Download
 
-From the [Releases page](https://github.com/SyukurGit/wa-backup-android/releases):
+From the [latest release](https://github.com/SyukurGit/wa-backup-android/releases/latest):
 
 | File | For |
 |---|---|
 | `WABackupAndroid-…-Setup.exe` | Normal install. No admin rights needed. |
 | `WABackupAndroid-…-Portabel.zip` | No install. Extract anywhere; everything stays in that folder. |
 
-The app is not signed yet, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**. To check your download first, compare it with `SHA256SUMS.txt`.
+The app is not code-signed yet, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**.
+
+Releases are built by GitHub from the code in this repository, not on someone's laptop. To check a file yourself: `gh attestation verify <file> --repo SyukurGit/wa-backup-android`, or compare it with `SHA256SUMS.txt`.
 
 You need Windows 10 (1903 or newer) or Windows 11, 64-bit. Nothing else has to be installed.
 
@@ -82,8 +88,14 @@ hasil\WABackupAndroid.exe
 
 It uses the C# compiler that ships with Windows, so there is nothing to install. More in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Tried it on another phone? [Tell us how it went](https://github.com/SyukurGit/wa-backup-android/issues/new/choose). That is the most useful help right now.
+## Help out
+
+- Tried it on another phone? [Tell us how it went](https://github.com/SyukurGit/wa-backup-android/issues/new/choose), good or bad. That is the most useful help right now.
+- Looking for something to do? See the [open tasks](https://github.com/SyukurGit/wa-backup-android/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+- Questions and ideas go in [Discussions](https://github.com/SyukurGit/wa-backup-android/discussions). Security problems go through [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-[GPL-3.0-or-later](LICENSE). Not affiliated with, endorsed by, or connected to WhatsApp or Meta. WhatsApp is a trademark of its owner.
+Copyright (C) 2026 SyukurGit. Licensed under [GPL-3.0-or-later](LICENSE).
+
+Not affiliated with, endorsed by, or connected to WhatsApp or Meta. WhatsApp is a trademark of its owner.

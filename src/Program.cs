@@ -12,7 +12,7 @@ using System.Threading;
 [assembly: AssemblyTitle(WaBackup.Program.Nama)]
 [assembly: AssemblyProduct(WaBackup.Program.Nama)]
 [assembly: AssemblyDescription("Backup WhatsApp Android lewat kabel USB")]
-[assembly: AssemblyCopyright("GPL-3.0-or-later")]
+[assembly: AssemblyCopyright("Copyright (C) 2026 SyukurGit, GPL-3.0-or-later")]
 [assembly: AssemblyVersion(WaBackup.Program.Versi + ".0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 

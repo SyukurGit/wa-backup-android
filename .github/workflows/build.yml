@@ -1,0 +1,94 @@
+# Setiap perubahan: rakit installer dan zip, lalu pasang, buka, dan hapus app-nya di Windows yang bersih.
+# Tag v*: hasil yang sama ditandatangani asal-usulnya dan diterbitkan sebagai rilis.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cocokkan tag dengan versi app
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          if (-not (Select-String -SimpleMatch "Versi = `"$($env:GITHUB_REF_NAME.TrimStart('v'))`"" src/Program.cs)) { throw "Tag $env:GITHUB_REF_NAME tidak sama dengan Program.Versi" }
+
+      - name: Pasang Inno Setup
+        shell: pwsh
+        run: |
+          curl.exe -fsSLo inno.exe https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe
+          if ((Get-FileHash inno.exe).Hash -ne '9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732') { throw 'Isi inno.exe tidak cocok' }
+          Start-Process .\inno.exe -ArgumentList '/VERYSILENT', '/CURRENTUSER', '/NORESTART' -Wait
+          Remove-Item inno.exe
+
+      - name: Rakit
+        shell: cmd
+        run: call rilis.cmd
+
+      - name: Pasang, buka, dan hapus
+        shell: pwsh
+        run: |
+          function Jalan($berkas) {
+            $p = Start-Process $berkas -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "$berkas berhenti dengan kode $($p.ExitCode)" }
+          }
+          $app = "$env:LOCALAPPDATA\Programs\WABackupAndroid"
+          $backup = "$env:RUNNER_TEMP\backup"
+          New-Item -ItemType Directory "$backup\HP Uji\WhatsApp" | Out-Null
+          Set-Content "$backup\HP Uji\catatan.txt" 'hp=HP Uji'
+
+          Jalan (Get-Item rilis\*-Setup.exe).FullName
+          $isi = & "$app\WABackupAndroid.exe" daftar --data $backup | Out-String
+          if ($isi -notmatch 'HP Uji') { throw "Backup lama tidak terbaca: $isi" }
+
+          $p = Start-Process "$app\WABackupAndroid.exe" -PassThru
+          for ($i = 0; $i -lt 40 -and $p.MainWindowTitle -ne 'WA Backup Android'; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }
+          if ($p.MainWindowTitle -ne 'WA Backup Android') { throw 'Jendela app tidak muncul' }
+          $p.CloseMainWindow() | Out-Null
+          if (-not $p.WaitForExit(10000)) { throw 'App tidak mau ditutup' }
+
+          Jalan "$app\unins000.exe"
+          if (Test-Path "$app\WABackupAndroid.exe") { throw 'App belum terhapus' }
+          if (-not (Test-Path "$backup\HP Uji\catatan.txt")) { throw 'Backup ikut terhapus' }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rilis
+          path: rilis/
+          if-no-files-found: error
+
+  rilis:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: rilis
+          path: rilis
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: rilis/*
+      - name: Terbitkan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versi="${GITHUB_REF_NAME#v}"
+          awk -v v="$versi" '$1 == "##" { ambil = ($2 == v); next } ambil' CHANGELOG.md > catatan.md
+          cat .github/catatan-rilis.md >> catatan.md
+          gh release create "$GITHUB_REF_NAME" rilis/* --verify-tag --title "WA Backup Android $versi" --notes-file catatan.md

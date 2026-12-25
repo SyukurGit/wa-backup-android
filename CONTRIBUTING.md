@@ -20,6 +20,13 @@ rilis.cmd            membuat installer, zip, dan SHA256SUMS.txt di folder rilis 
 
 Compiler bawaan Windows hanya mengerti C# 5: tidak ada `$"..."`, `?.`, `nameof`, `out var`. Nomor versi hanya ada di `Program.Versi`. `adb` tidak boleh ikut di repo atau di file rilis, karena lisensinya melarang dibagikan ulang; app mengunduhnya sendiri dari Google.
 
+## Menerbitkan versi baru
+
+1. Naikkan `Program.Versi`, tambah bagian `## <versi>` di atas `CHANGELOG.md`.
+2. Setelah masuk `main` dan build-nya hijau: `git tag v<versi>` lalu `git push origin v<versi>`.
+
+GitHub Actions merakit, mencoba pasang dan hapus di Windows yang bersih, lalu menerbitkan rilisnya. Jangan mengunggah file rakitan sendiri.
+
 ## Kode (`src`, C# 5, WPF, .NET 4.8 bawaan Windows)
 
 | File | Isi |

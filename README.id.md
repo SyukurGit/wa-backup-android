@@ -1,5 +1,9 @@
 # WA Backup Android
 
+[![Build](https://github.com/SyukurGit/wa-backup-android/actions/workflows/build.yml/badge.svg)](https://github.com/SyukurGit/wa-backup-android/actions/workflows/build.yml)
+[![Rilis](https://img.shields.io/github/v/release/SyukurGit/wa-backup-android)](https://github.com/SyukurGit/wa-backup-android/releases/latest)
+[![Lisensi: GPL-3.0](https://img.shields.io/github/license/SyukurGit/wa-backup-android)](LICENSE)
+
 App Windows gratis dan open source untuk backup WhatsApp dari HP Android ke laptop lewat kabel USB. Tanpa Google Drive, tanpa root, tanpa server, tanpa akun.
 
 [Read in English](README.md)
@@ -19,14 +23,16 @@ App Windows gratis dan open source untuk backup WhatsApp dari HP Android ke lapt
 
 ## Unduh
 
-Dari [halaman Releases](https://github.com/SyukurGit/wa-backup-android/releases):
+Dari [rilis terbaru](https://github.com/SyukurGit/wa-backup-android/releases/latest):
 
 | File | Untuk |
 |---|---|
 | `WABackupAndroid-…-Setup.exe` | Dipasang seperti biasa. Tidak butuh izin admin. |
 | `WABackupAndroid-…-Portabel.zip` | Tanpa dipasang. Ekstrak di mana saja; semuanya tetap di folder itu. |
 
-App ini belum ditandatangani, jadi Windows bisa menampilkan "Windows protected your PC". Pilih **More info**, lalu **Run anyway**. Kalau mau memastikan unduhannya asli, cocokkan dengan `SHA256SUMS.txt`.
+App ini belum ditandatangani, jadi Windows bisa menampilkan "Windows protected your PC". Pilih **More info**, lalu **Run anyway**.
+
+File rilis dirakit GitHub langsung dari kode di repo ini, bukan di laptop seseorang. Untuk memastikannya: `gh attestation verify <file> --repo SyukurGit/wa-backup-android`, atau cocokkan dengan `SHA256SUMS.txt`.
 
 Butuh Windows 10 (1903 atau lebih baru) atau Windows 11, 64-bit. Tidak ada lagi yang perlu dipasang.
 
@@ -84,8 +90,14 @@ hasil\WABackupAndroid.exe
 
 Memakai compiler C# bawaan Windows, jadi tidak ada yang perlu dipasang. Rinciannya di [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Sudah mencoba di HP lain? [Ceritakan hasilnya](https://github.com/SyukurGit/wa-backup-android/issues/new/choose). Itu bantuan yang paling berguna sekarang.
+## Ikut membantu
+
+- Sudah mencoba di HP lain? [Ceritakan hasilnya](https://github.com/SyukurGit/wa-backup-android/issues/new/choose), berhasil atau tidak. Itu bantuan yang paling berguna sekarang.
+- Mau ikut mengerjakan? Lihat [tugas yang terbuka](https://github.com/SyukurGit/wa-backup-android/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+- Pertanyaan dan ide: [Discussions](https://github.com/SyukurGit/wa-backup-android/discussions). Celah keamanan: [SECURITY.md](SECURITY.md).
 
 ## Lisensi
 
-[GPL-3.0-or-later](LICENSE). App ini tidak berhubungan dengan WhatsApp atau Meta. WhatsApp adalah merek dagang pemiliknya.
+Hak cipta (C) 2026 SyukurGit. Lisensi [GPL-3.0-or-later](LICENSE).
+
+App ini tidak berhubungan dengan WhatsApp atau Meta. WhatsApp adalah merek dagang pemiliknya.
