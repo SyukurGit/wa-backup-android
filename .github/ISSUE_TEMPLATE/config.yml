@@ -3,6 +3,3 @@ contact_links:
   - name: Pertanyaan atau ide / Question or idea
     url: https://github.com/SyukurGit/wa-backup-android/discussions
     about: Untuk hal yang bukan error. / For anything that is not a bug.
-  - name: Celah keamanan / Security problem
-    url: https://github.com/SyukurGit/wa-backup-android/security/advisories/new
-    about: Laporkan tertutup, jangan lewat issue. / Report privately, not in an issue.
